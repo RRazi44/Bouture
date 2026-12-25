@@ -3,6 +3,7 @@
 | Vérification | Moyen | Résultat |
 |---|---|---|
 | Moteur (17 tests, dont « le tri ne perd jamais un passage » sur 25 dossiers aléatoires) | `cargo test` | réussi |
+| Les mêmes tests sur un vrai Windows | GitHub Actions | réussi |
 | Qualité du code | `cargo clippy --all-targets` | aucun avertissement |
 | DOCX, ODT, RTF, PDF produits par python-docx, LibreOffice et ReportLab | essai manuel | une seule famille, 22 copies |
 | 2 540 documents dont une famille de 40 longues copies | `tests/charge.rs` | 13 s sans optimisation |
@@ -11,7 +12,7 @@
 | Désinstallation | Wine 9 | aucun fichier de l'application restant |
 
 ## Non vérifié
-- Un vrai Windows 10 ou 11 : la recette s'appuie sur Wine.
+- L'installateur et l'affichage sur un vrai Windows 10 ou 11 : ils n'ont été essayés que sous Wine.
 - Les fichiers OneDrive « en ligne seulement » et les lecteurs réseau.
 - Un lecteur d'écran.
 

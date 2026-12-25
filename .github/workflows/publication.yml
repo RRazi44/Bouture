@@ -1,0 +1,28 @@
+# Publie l'installateur quand la version de Cargo.toml n'a pas encore été publiée.
+name: publication
+on:
+  push:
+    branches: [main]
+    paths: [Cargo.toml, .github/workflows/publication.yml]
+permissions:
+  contents: write
+jobs:
+  installateur:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        run: |
+          v="v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          echo "tag=$v" >> "$GITHUB_OUTPUT"
+          if gh release view "$v" >/dev/null 2>&1; then echo "nouvelle=non"; else echo "nouvelle=oui"; fi >> "$GITHUB_OUTPUT"
+      - if: steps.version.outputs.nouvelle == 'oui'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q mingw-w64 nsis
+          rustup target add x86_64-pc-windows-gnu
+          ./installer/construire.sh
+          gh release create "${{ steps.version.outputs.tag }}" dist/Bouture-Setup.exe \
+            --target "$GITHUB_SHA" --title "Bouture ${{ steps.version.outputs.tag }}" --notes-file CHANGELOG.md
