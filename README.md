@@ -3,7 +3,7 @@
 
 Application Windows écrite en Rust. Elle fonctionne hors ligne et ne demande pas de droits d'administrateur.
 
-**Installer** : lancez `Bouture-Setup.exe`, puis ouvrez Bouture depuis le bureau.
+**Installer** : [téléchargez `Bouture-Setup.exe`](https://github.com/RRazi44/Bouture/raw/main/telechargement/Bouture-Setup.exe), lancez-le, puis ouvrez Bouture depuis le bureau.
 
 <details>
 <summary>Ce que fait l'application (à ouvrir après l'avoir découverte)</summary>
