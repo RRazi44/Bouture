@@ -1,0 +1,47 @@
+[package]
+name = "bouture"
+version = "1.0.0"
+edition = "2024"
+description = "Retrouve la filiation des copies d'un document et ce que chacune est seule à contenir."
+license = "MIT"
+build = "build.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+dirs = "6"
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "x11"] }
+encoding_rs = "0.8"
+image = { version = "0.25", default-features = false, features = ["png"] }
+open = "5"
+pdf-extract = "0.12.1"
+quick-xml = "0.43"
+rayon = "1.12"
+rfd = "0.18"
+thiserror = "2"
+unicode-normalization = "0.1"
+walkdir = "3"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(not(windows))'.dependencies]
+trash = "5.4"
+
+[build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"

@@ -6,7 +6,7 @@ src/engine/  extract  fichier -> passages (phrases, lignes de tableau, empreinte
              scan     dossier -> documents (rayon, progression, annulation)
              family   documents -> familles, filiation, passages uniques, tri
              sample   dossier d'exemple
-src/ui/      app      états et écrans      plant  dessin      theme  couleurs, polices
+src/ui/      app      états et écrans      plant  dessin      theme  couleurs, polices      bin  corbeille
 ```
 Le moteur ne dépend pas de l'interface.
 
