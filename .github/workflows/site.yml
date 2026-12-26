@@ -1,0 +1,23 @@
+# Copie le dossier site/ sur la branche gh-pages, servie par GitHub Pages.
+name: site
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", .github/workflows/site.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: site
+jobs:
+  publier:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          parent=$(git rev-parse -q --verify origin/gh-pages || true)
+          commit=$(git commit-tree "HEAD:site" ${parent:+-p "$parent"} -m "Site depuis $GITHUB_SHA")
+          git push origin "$commit:refs/heads/gh-pages"

@@ -12,6 +12,8 @@
 
 ### [Télécharger pour Windows](https://github.com/RRazi44/Bouture/releases/latest/download/Bouture-Setup.exe)
 
+[Voir le site](https://rrazi44.github.io/Bouture/)
+
 Windows 10 ou 11, 64 bits. 3 Mo, sans droits d'administrateur.
 
 <img src="docs/images/apercu.png" width="900" alt="Sept copies d'un document dessinées comme une plante, avec à droite le texte que la copie choisie est seule à contenir">
@@ -83,6 +85,7 @@ L'installateur se construit depuis Linux, avec `mingw-w64`, `nsis` et la cible R
 | `src/engine` | lecture des fichiers, familles, filiation, tri |
 | `src/ui` | écrans et dessin de la plante |
 | `installer` | script de l'installateur Windows |
+| `site` | site de présentation, mis en ligne à chaque modification |
 | `docs` | [cadrage](docs/01-cadrage.md), [spécifications](docs/02-specifications.md), [conception](docs/03-conception.md), [plan](docs/04-plan-et-risques.md), [recette](docs/05-recette.md) |
 
 Pour publier une version, changez son numéro dans `Cargo.toml` et complétez le [journal](CHANGELOG.md) :
