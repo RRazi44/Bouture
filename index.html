@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bouture, pour trier les copies d'un document sans rien perdre</title>
+<meta name="description" content="Bouture retrouve les copies d'un même document, dessine leur filiation et montre ce que chacune est seule à contenir. Gratuit, pour Windows.">
+<meta name="theme-color" content="#E4EEF3">
+<meta property="og:title" content="Bouture">
+<meta property="og:description" content="Dix copies du même document. Laquelle peut partir ?">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://rrazi44.github.io/Bouture/">
+<meta property="og:image" content="https://rrazi44.github.io/Bouture/images/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="preload" href="polices/Bricolage-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="cadre entete">
+  <a class="marque" href="./"><img src="images/logo.svg" width="40" height="40" alt="">Bouture</a>
+  <nav aria-label="Principale">
+    <a href="#installer">Installer</a>
+    <a href="https://github.com/RRazi44/Bouture">GitHub</a>
+  </nav>
+</header>
+
+<main id="contenu">
+  <section class="cadre accueil">
+    <div class="propos">
+      <h1>Dix copies du même document. Laquelle peut partir&nbsp;?</h1>
+      <p class="chapeau">Bouture retrouve les copies d'un même texte, dessine laquelle vient de laquelle, et montre ce que chacune est seule à contenir.</p>
+      <a class="bouton" href="https://github.com/RRazi44/Bouture/releases/latest/download/Bouture-Setup.exe">Télécharger pour Windows</a>
+      <p class="note">Gratuit, 3&nbsp;Mo, Windows 10 ou 11. Sans compte ni droits d'administrateur.</p>
+    </div>
+    <div class="demo" role="group" aria-label="Démonstration : sept copies d'un même document">
+      <div class="plante" id="plante"><noscript><img src="images/apercu.webp" width="2480" height="1480" alt="Sept copies d'un document dessinées comme une plante dans Bouture"></noscript></div>
+      <div class="fiche" id="fiche" hidden>
+        <div id="lecture" aria-live="polite"></div>
+        <button class="bouton" id="trier" type="button">Trier 4 copies</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cadre capture">
+    <h2>Le nom du fichier ne dit rien. Le texte, si.</h2>
+    <img src="images/apercu.webp" width="2480" height="1480" loading="lazy" alt="La fenêtre de Bouture : la liste des documents à gauche, la plante au centre, le texte unique de la copie choisie à droite">
+    <div class="usages">
+      <div><h3>Renommées, mais reconnues</h3><p>Les copies sont rapprochées par leur contenu, même enregistrées dans un autre format.</p></div>
+      <div><h3>Le texte unique, surligné</h3><p>Ce qui n'existe dans aucune autre copie apparaît en rose. Les phrases réécrites sont montrées avec leur autre version.</p></div>
+      <div><h3>Les oublis, rassemblés</h3><p>Un fichier texte réunit tout ce que la copie la plus récente ne contient pas.</p></div>
+    </div>
+  </section>
+
+  <section class="givre">
+    <div class="cadre garanties">
+      <h2>Seul part ce qui existe&nbsp;ailleurs</h2>
+      <dl>
+        <div><dt>Une règle simple</dt><dd>Le tri propose une copie seulement si tout son texte et toutes ses images se retrouvent dans celles qui restent.</dd></div>
+        <div><dt>La corbeille de Windows</dt><dd>Vous confirmez avant chaque envoi, et vous pouvez restaurer les fichiers ensuite.</dd></div>
+        <div><dt>Rien sur Internet</dt><dd>La lecture se fait sur votre ordinateur. Bouture n'envoie aucun fichier.</dd></div>
+        <div><dt>Ce qui n'est pas comparé</dt><dd>La mise en page. Les PDF numérisés et les anciens .doc, .xls et .ppt ne sont pas lus : ils sont signalés et jamais proposés au tri.</dd></div>
+        <div><dt>Formats lus</dt><dd>DOCX, DOCM, ODT, RTF, PDF, PPTX, XLSX, CSV, TXT, MD et TEX.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cadre installation" id="installer">
+    <div>
+      <h2>Installer Bouture</h2>
+      <ol>
+        <li><strong>Téléchargez l'installateur</strong> et ouvrez-le.</li>
+        <li><strong>Passez l'avertissement de Windows</strong> s'il s'affiche : «&nbsp;Informations complémentaires&nbsp;», puis «&nbsp;Exécuter quand même&nbsp;». Il apparaît parce que l'installateur n'est pas signé. <a href="https://github.com/RRazi44/Bouture">Le code est public</a>.</li>
+        <li><strong>Ouvrez Bouture depuis le bureau</strong> et essayez l'exemple fourni : vos fichiers ne sont pas touchés.</li>
+      </ol>
+      <a class="bouton" href="https://github.com/RRazi44/Bouture/releases/latest/download/Bouture-Setup.exe">Télécharger pour Windows</a>
+    </div>
+    <svg class="etagere" id="etagere" viewBox="0 0 520 440" aria-hidden="true"></svg>
+  </section>
+</main>
+
+<footer class="cadre pied">
+  <p>Bouture est un logiciel libre, sous licence MIT.</p>
+  <p><a href="https://github.com/RRazi44/Bouture/releases">Versions</a> <a href="https://github.com/RRazi44/Bouture/issues">Signaler un problème</a></p>
+</footer>
+<script src="plante.js"></script>
+</body>
+</html>

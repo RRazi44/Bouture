@@ -1,0 +1,100 @@
+@font-face { font-family: Bricolage; src: url(polices/Bricolage-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Atkinson; src: url(polices/Atkinson-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Atkinson; src: url(polices/Atkinson-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --verriere: #E4EEF3; --givre: #F9FCFD; --brume: #D3E2EA;
+  --nuit: #1E3B4C; --ardoise: #4B6676;
+  --feuillage: #3F8F6F; --feuillage-sombre: #2B7357; --feuillage-pale: #8FBFAA;
+  --petale: #E27A9F; --petale-sombre: #A32F5C; --petale-clair: #FBDFE9;
+  --pollen: #F1BE4B; --pollen-clair: #FBE7B8;
+  --terre: #B9866B; --terre-sombre: #9C6C53;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--verriere); color: var(--nuit); font: 400 1.125rem/1.55 Atkinson, system-ui, sans-serif; overflow-x: hidden; }
+.cadre { width: min(1200px, 100% - 2 * clamp(20px, 4vw, 48px)); margin-inline: auto; }
+h1, h2, h3, .marque { font-family: Bricolage, system-ui, sans-serif; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 1.3rem + 3.1vw, 3.7rem); line-height: 1.06; }
+h2 { font-size: clamp(1.8rem, 1.2rem + 2vw, 2.7rem); line-height: 1.12; }
+h3 { font-size: 1.3rem; line-height: 1.25; margin-bottom: .4rem; }
+a { color: var(--feuillage-sombre); text-underline-offset: .2em; }
+img, svg { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--nuit); outline-offset: 3px; border-radius: 6px; }
+.evitement { position: absolute; left: 16px; top: -60px; background: var(--givre); padding: 10px 16px; z-index: 5; }
+.evitement:focus { top: 12px; }
+
+.entete { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 20px; }
+.marque { display: flex; align-items: center; gap: 10px; color: var(--feuillage-sombre); font-size: 1.5rem; text-decoration: none; }
+nav { display: flex; gap: clamp(14px, 3vw, 30px); }
+nav a { white-space: nowrap; color: var(--nuit); font-weight: 600; text-decoration: none; padding-block: 8px; }
+nav a:hover { text-decoration: underline; }
+
+.bouton { display: inline-block; background: var(--feuillage-sombre); color: #fff; font: 600 1.125rem/1.2 Atkinson, system-ui, sans-serif; border: 0; border-radius: 12px; padding: 16px 26px; text-decoration: none; cursor: pointer; }
+.bouton:hover { background: #215c45; }
+.bouton:active { translate: 0 1px; }
+
+.accueil { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding-block: clamp(20px, 3vw, 40px) clamp(64px, 9vw, 120px); }
+.chapeau { font-size: 1.25rem; color: var(--ardoise); margin: 22px 0 30px; max-width: 32em; }
+.note { color: var(--ardoise); font-size: 1rem; margin-top: 16px; }
+
+.plante { position: relative; min-height: 500px; }
+.plante svg { position: absolute; inset: 0; overflow: visible; }
+.copie { position: absolute; background: none; border: 0; border-radius: 10px; padding: 5px 10px; font: 600 .95rem/1.3 Atkinson, system-ui, sans-serif; color: var(--nuit); text-align: left; white-space: nowrap; cursor: pointer; transition: opacity .35s; }
+.copie.gauche { text-align: right; }
+.copie span { display: block; font-weight: 400; font-size: .875rem; color: var(--ardoise); }
+.copie.unique span { color: var(--petale-sombre); }
+.copie:hover { background: rgb(249 252 253 / .6); }
+.copie[aria-pressed=true] { background: var(--givre); }
+.copie[disabled] { opacity: 0; }
+.tige { fill: none; stroke: var(--feuillage); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; animation: pousse 1.1s cubic-bezier(.3, .7, .3, 1) backwards; }
+.rameau { stroke: #6fab91; stroke-width: 4; }
+.organe { transform-box: fill-box; transform-origin: center; animation: eclot .5s cubic-bezier(.2, 1.3, .5, 1) backwards; }
+.organe.tombe { animation: tombe .9s cubic-bezier(.5, 0, .9, .6) forwards; }
+@keyframes pousse { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes eclot { from { transform: scale(0); } }
+@keyframes tombe { to { transform: translateY(var(--chute)) rotate(150deg); opacity: 0; } }
+
+.fiche { background: var(--givre); border-radius: 20px; padding: 22px 26px 26px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; min-height: 150px; }
+.fiche h2 { font-size: 1.2rem; letter-spacing: 0; margin-bottom: 8px; }
+.fiche p { font-size: 1.05rem; }
+.fiche .bouton { font-size: 1rem; padding: 12px 18px; }
+mark { background: var(--petale-clair); color: inherit; padding: .12em .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+.capture { padding-bottom: clamp(64px, 9vw, 120px); }
+.capture h2 { max-width: 15em; margin-bottom: 32px; }
+.capture > img { width: 100%; height: auto; border-radius: 18px; border: 10px solid var(--givre); }
+.usages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px clamp(24px, 4vw, 56px); margin-top: 36px; }
+.usages p { color: var(--ardoise); }
+
+.givre { background: var(--givre); }
+.garanties { display: grid; grid-template-columns: 2fr 3fr; gap: 32px 64px; padding-block: clamp(64px, 8vw, 110px); }
+.garanties dl > div + div { border-top: 1px solid var(--brume); margin-top: 20px; padding-top: 20px; }
+dt { font-weight: 600; font-size: 1.2rem; }
+dd { color: var(--ardoise); max-width: 36em; }
+
+.installation { display: grid; grid-template-columns: 6fr 5fr; gap: 32px 64px; align-items: end; padding-top: clamp(64px, 8vw, 110px); }
+.installation > div { padding-bottom: 56px; }
+ol { padding-left: 1.3em; margin: 26px 0 32px; }
+li { padding-left: .5em; }
+li + li { margin-top: 16px; }
+li::marker { font-family: Bricolage; font-weight: 600; color: var(--feuillage-sombre); }
+.etagere { width: 100%; height: auto; }
+.pied { border-top: 10px solid var(--givre); padding-block: 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 1rem; color: var(--ardoise); }
+.pied a + a { margin-left: 20px; }
+
+@media (max-width: 900px) {
+  .accueil, .garanties, .installation { grid-template-columns: minmax(0, 1fr); }
+  .usages { grid-template-columns: 1fr; }
+  .installation > div { padding-bottom: 0; }
+  .etagere { max-width: 420px; margin-inline: auto; }
+}
+@media (max-width: 560px) {
+  .fiche { grid-template-columns: 1fr; padding: 20px; min-height: 236px; }
+  .capture > img { border-width: 5px; border-radius: 10px; }
+  .bouton { text-align: center; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tige, .organe, .organe.tombe { animation: none; }
+}
