@@ -98,3 +98,7 @@ li::marker { font-family: Bricolage; font-weight: 600; color: var(--feuillage-so
   html { scroll-behavior: auto; }
   .tige, .organe, .organe.tombe { animation: none; }
 }
+
+.texte { max-width: 44rem; padding-block: clamp(24px, 5vw, 64px) 80px; }
+.texte h2 { font-size: 1.5rem; margin: 40px 0 8px; }
+.texte p + p { margin-top: 14px; }
