@@ -14,7 +14,7 @@
 
 [Voir le site](https://rrazi44.github.io/Bouture/)
 
-Windows 10 ou 11, 64 bits. 3 Mo, sans droits d'administrateur.
+Windows 10 ou 11, 64 bits. 5 Mo, sans droits d'administrateur.
 
 <img src="docs/images/apercu.png" width="900" alt="Sept copies d'un document dessinées comme une plante, avec à droite le texte que la copie choisie est seule à contenir">
 
