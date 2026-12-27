@@ -2,7 +2,9 @@
 Unicode true
 SetCompressor /SOLID lzma
 !include "MUI2.nsh"
-!define VERSION "1.0.0"
+!ifndef VERSION
+  !define VERSION "0.0.0"
+!endif
 !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Bouture"
 
 Name "Bouture"

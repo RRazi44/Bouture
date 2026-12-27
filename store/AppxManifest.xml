@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Les valeurs entre @ sont remplies par construire.ps1. -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+  <Identity Name="@NOM@" Publisher="@EDITEUR@" Version="@VERSION@.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>Bouture</DisplayName>
+    <PublisherDisplayName>@EDITEUR_AFFICHE@</PublisherDisplayName>
+    <Logo>images\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="fr-FR" />
+  </Resources>
+  <Applications>
+    <Application Id="Bouture" Executable="Bouture.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Bouture" Description="Trie les copies d'un document sans rien perdre."
+        BackgroundColor="#CFE3EC" Square150x150Logo="images\Square150x150Logo.png" Square44x44Logo="images\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="images\Wide310x150Logo.png" Square71x71Logo="images\Square71x71Logo.png"
+          Square310x310Logo="images\Square310x310Logo.png" ShortName="Bouture" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

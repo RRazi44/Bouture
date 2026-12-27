@@ -14,8 +14,16 @@ fn main() -> eframe::Result {
     if let Ok(icon) = eframe::icon_data::from_png_bytes(include_bytes!("../assets/logo.png")) {
         viewport = viewport.with_icon(icon);
     }
-    let options = eframe::NativeOptions { viewport, centered: true, ..Default::default() };
-    let result = eframe::run_native("Bouture", options, Box::new(|cc| Ok(Box::new(App::new(cc, folder)))));
+    let open = |renderer| {
+        let options =
+            eframe::NativeOptions { viewport: viewport.clone(), centered: true, renderer, ..Default::default() };
+        let folder = folder.clone();
+        eframe::run_native("Bouture", options, Box::new(|cc| Ok(Box::new(App::new(cc, folder)))))
+    };
+    let result = open(eframe::Renderer::Glow);
+    // Sans pilote OpenGL (machine virtuelle, bureau à distance), Windows sait toujours dessiner avec DirectX 12.
+    #[cfg(windows)]
+    let result = result.or_else(|_| open(eframe::Renderer::Wgpu));
     if let Err(e) = &result {
         // Sans console, seule une boîte de dialogue peut expliquer l'échec.
         rfd::MessageDialog::new()
