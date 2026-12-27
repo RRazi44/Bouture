@@ -10,9 +10,10 @@
 | Installation, raccourci bureau, lancement par le raccourci | Wine 9 | réussi |
 | Exemple, tri de 4 copies, envoi à la corbeille | Wine 9 | réussi, 4 fichiers retrouvés dans la corbeille |
 | Désinstallation | Wine 9 | aucun fichier de l'application restant |
+| Installateur et paquet Store : raccourci, exemple, tri de 4 copies vers la corbeille | Windows Server 2025, GitHub Actions | réussi |
 
 ## Non vérifié
-- L'installateur et l'affichage sur un vrai Windows 10 ou 11 : ils n'ont été essayés que sous Wine.
+- Windows 10, et un PC avec carte graphique : l'essai automatique utilise Windows Server 2025 sans carte graphique.
 - Les fichiers OneDrive « en ligne seulement » et les lecteurs réseau.
 - Un lecteur d'écran.
 
