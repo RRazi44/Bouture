@@ -35,8 +35,8 @@ if ($Mode -eq 'msix') {
   $editeur = (Get-Content store\identite.json -Raw | ConvertFrom-Json).editeur
   $cert = New-SelfSignedCertificate -Type Custom -Subject $editeur -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My `
     -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
-  Export-Certificate $cert -FilePath dist\essai.cer | Out-Null
-  Import-Certificate dist\essai.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+  Export-Certificate -Cert $cert -FilePath dist\essai.cer | Out-Null
+  Import-Certificate -FilePath dist\essai.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
   Copy-Item dist\Bouture.msix dist\essai.msix
   & $sdk.FullName sign /fd SHA256 /sha1 $cert.Thumbprint dist\essai.msix
   if ($LASTEXITCODE) { throw 'signature' }

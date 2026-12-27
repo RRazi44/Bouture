@@ -36,6 +36,17 @@ jobs:
       - run: ./store/essai.ps1 -Mode msix
         if: success() || failure()
         shell: powershell
+      - if: always() && github.ref_name == 'essai-store'
+        shell: powershell
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          Get-ChildItem dist\captures\*.png | ForEach-Object {
+            $i = [Drawing.Image]::FromFile($_.FullName)
+            $r = New-Object Drawing.Bitmap $i, ([int]($i.Width / 2)), ([int]($i.Height / 2))
+            $m = New-Object IO.MemoryStream; $r.Save($m, [Drawing.Imaging.ImageFormat]::Jpeg)
+            $t = [Convert]::ToBase64String($m.ToArray())
+            for ($k = 0; $k -lt $t.Length; $k += 4000) { "IMG $($_.BaseName) " + $t.Substring($k, [Math]::Min(4000, $t.Length - $k)) }
+          }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: captures, path: dist/captures }
